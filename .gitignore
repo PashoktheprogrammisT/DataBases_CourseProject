@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+results/*
+!results/.gitkeep
+
+.ruff_cache/
+app/static/bootstrap.min.css
+pytest-of-*/
