@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Городская доставка{% endblock %} · Маяк</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <script defer src="/static/js/common.js"></script>
+    {% block scripts %}{% endblock %}
+</head>
+<body>
+    {% macro icon(name) %}
+        {% set paths = {
+            'home': 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+            'orders': 'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
+            'clients': 'M14 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 '
+                ~ 'M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4q6 3 0 6 M17 14q5 1 5 7',
+            'couriers': 'M1 17V5h13v12H7 M14 9h5l4 5v3h-2 M14 17h3 '
+                ~ 'M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M21 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+            'addresses': 'M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13 M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+            'districts': 'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17',
+            'tariffs': 'M3 3h9l10 10-9 9L3 12z M9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+            'reports': 'M3 3v18h18 M8 16v-5 M13 16V4 M18 16V8',
+        } %}
+        <svg aria-hidden="true" width="19" height="19" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+             stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="{{ paths[name] }}"/>
+        </svg>
+    {% endmacro %}
+    {% macro brand() %}
+        <a class="brand" href="/">
+            <svg width="35" height="35" viewBox="0 0 36 36" fill="none">
+                <rect width="36" height="36" rx="11" fill="#b3f678"/>
+                <path d="M7 25 14 11l4 9 5-9 6 14" stroke="#122d2e"
+                      stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            Маяк
+        </a>
+    {% endmacro %}
+    {% block content %}{% endblock %}
+</body>
+</html>
