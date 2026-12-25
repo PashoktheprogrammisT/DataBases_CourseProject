@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+results/*
+!results/.gitkeep
+.git
+
+.ruff_cache/
+docs/
