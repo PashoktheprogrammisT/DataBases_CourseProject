@@ -1,0 +1,4 @@
+* text=auto
+*.csv -text whitespace=cr-at-eol
+*.sql text eol=lf
+*.py text eol=lf
