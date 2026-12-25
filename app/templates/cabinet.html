@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Рабочее место диспетчера{% endblock %}
+{% block scripts %}
+    <script defer src="/static/js/list.js"></script>
+    <script defer src="/static/js/orders.js"></script>
+    <script defer src="/static/js/catalog.js"></script>
+    <script defer src="/static/js/cabinet.js"></script>
+{% endblock %}
+{% block content %}
+{% for key in ["orders", "couriers", "clients", "reports"] %}
+    <template id="{{ key }}Icon">{{ icon(key) }}</template>
+{% endfor %}
+<aside>
+    {{ brand() }}
+    {% macro link(key, label, symbol) %}
+        <a href="#{{ key }}">{{ icon(symbol) }}{{ label }}</a>
+    {% endmacro %}
+    <nav>
+        {{ link('home', 'Обзор', 'home') }}
+        {{ link('orders', 'Заказы', 'orders') }}
+        <small>Справочники</small>
+        {% for key, title in [
+            ('clients', 'Клиенты'),
+            ('couriers', 'Курьеры'),
+            ('addresses', 'Адреса'),
+            ('districts', 'Районы'),
+            ('tariffs', 'Тарифы')
+        ] %}
+            {{ link(key, title, key) }}
+        {% endfor %}
+        <small>Аналитика</small>
+        {{ link('reports', 'Отчеты', 'reports') }}
+    </nav>
+    <div class="operator">
+        <span class="avatar">{{ icon('couriers') }}</span>
+        <div>Диспетчер<br><span>Городская доставка</span></div>
+    </div>
+</aside>
+<main>
+    <header class="between">
+        <div>
+            <div class="eyebrow" id="subtitle">Служба доставки / Диспетчер</div>
+            <h1 id="heading">Рабочее место диспетчера</h1>
+        </div>
+        <div id="actions" class="actions"></div>
+    </header>
+    <div id="message" role="alert"></div>
+    <div id="view" aria-live="polite"></div>
+</main>
+{% endblock %}
